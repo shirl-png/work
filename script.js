@@ -2,9 +2,6 @@
 function P(n){return 'images/'+n+'.jpg'}
 function F(n){return 'faces/'+n+'.jpg'}
 
-/* Page-load reveal for the name */
-requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('ready')})});
-
 /* Lightbox for gallery images */
 var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySelector('p');
 [].forEach.call(document.querySelectorAll('.gal button'),function(b){b.onclick=function(){
@@ -12,14 +9,6 @@ var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySel
  lbi.src=im.src;lbi.alt=im.alt;lbp.textContent=c?c.textContent:'';lb.showModal()}});
 document.getElementById('lbx').onclick=function(){lb.close()};
 lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
-
-/* Hover preview on the project index */
-var peek=document.getElementById('peek'),pimg=peek.querySelector('img');
-if(matchMedia('(hover:hover)').matches){
- [].forEach.call(document.querySelectorAll('.row'),function(r){
-  r.addEventListener('mouseenter',function(){pimg.src=P(r.dataset.peek);peek.classList.add('on')});
-  r.addEventListener('mouseleave',function(){peek.classList.remove('on')});
-  r.addEventListener('mousemove',function(e){peek.style.transform='translate('+(e.clientX+28)+'px,'+(e.clientY-90)+'px)'})})}
 
 /* Live website previews */
 [].forEach.call(document.querySelectorAll('.winbody'),function(w){
@@ -57,9 +46,3 @@ function end(){drag=null;st.classList.remove('drag')}
 st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
 st.addEventListener('keydown',function(e){var d={ArrowLeft:[0,-20],ArrowRight:[0,20],ArrowUp:[-15,0],ArrowDown:[15,0]}[e.key];if(!d)return;e.preventDefault();rx=Math.max(-90,Math.min(90,rx+d[0]));ry+=d[1];mark(vw,-1);ap()});
 addEventListener('resize',size);show(0);
-
-/* Filter the gallery by project */
-var fb=[].slice.call(document.querySelectorAll('.filters button')),pj=[].slice.call(document.querySelectorAll('.project'));
-function filt(f){fb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});pj.forEach(function(p){p.hidden=!(f==='all'||p.dataset.p===f)});requestAnimationFrame(size)}
-fb.forEach(function(b){b.onclick=function(){filt(b.dataset.f)}});
-[].forEach.call(document.querySelectorAll('.row'),function(r){r.addEventListener('click',function(){filt('all')})});
